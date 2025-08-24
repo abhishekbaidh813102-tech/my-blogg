@@ -1,0 +1,47 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+site_url: "/"
+logo_url: "/logo.svg"
+
+collections:
+  - name: "posts"
+    label: "Posts"
+    label_singular: "Post"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Description", name: "description", widget: "text", required: false}
+      - {label: "Tags", name: "tags", widget: "list", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "src/about.md"
+        label: "About"
+        name: "about"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Intro", name: "intro", widget: "text", required: false}
+          - {label: "Body", name: "body", widget: "markdown"}
+  - name: "settings"
+    label: "Settings"
+    files:
+      - file: "src/_data/site.json"
+        label: "Site Settings"
+        name: "site"
+        fields:
+          - {label: "Site Name", name: "name", widget: "string"}
+          - {label: "Tagline", name: "tagline", widget: "string", required: false}
+          - {label: "Owner Name", name: "owner_name", widget: "string", required: false}
+          - {label: "Owner Bio", name: "owner_bio", widget: "text", required: false}
+          - {label: "Owner Email", name: "owner_email", widget: "string", required: false}
+          - {label: "Twitter Username", name: "twitter", widget: "string", required: false}
+          - {label: "LinkedIn Username", name: "linkedin", widget: "string", required: false}
